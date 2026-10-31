@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Ticket;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreTicketRequest;
+use App\Models\Category;
 
 class TicketController extends Controller
 {
@@ -22,15 +24,19 @@ class TicketController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::orderBy('name')->get();
+        return view('tickets.create', compact('categories'));
+
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreTicketRequest $request)
     {
-        //
+        $request->user()->tickets()->create($request->validated());
+        return redirect()->route('tickets.index')
+        ->with('success', 'Ticket créer avec succès.');
     }
 
     /**

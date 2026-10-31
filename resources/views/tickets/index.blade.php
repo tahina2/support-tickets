@@ -1,5 +1,10 @@
 <x-layouts::app title="Tickets">
     <h1 class="text-2x1 font-semibold mb-4">Tickets</h1>
+    @if (session('success'))
+    <p class="text-green-600 mb-4">{{ session('success') }}</p>
+@endif
+
+<a href="{{ route('tickets.create') }}" class="border px-3 py-1 inline-block mb-4">Nouveau ticket</a>
     
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
