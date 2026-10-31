@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use App\Models\Ticket;
 class Ticket extends Model
 {
     /** @use HasFactory<\Database\Factories\TicketFactory> */
@@ -21,7 +21,7 @@ class Ticket extends Model
     {
         return $this->belongsTo(Category::class);
     }
-      public function agent(): BelongsTo
+    public function agent(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
     }
