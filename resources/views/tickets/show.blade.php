@@ -101,5 +101,13 @@
         </div>
 
     </div>
-
+     <form method="POST" action="{{ route('tickets.destroy', $ticket) }}"
+      onsubmit="return confirm('Supprimer définitivement ce ticket ?')"
+      class="mt-6">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="border border-red-600 text-red-600 px-3 py-1">
+        Supprimer
+    </button>
+</form>
 </x-layouts::app>
