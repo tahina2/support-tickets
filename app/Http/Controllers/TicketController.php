@@ -6,6 +6,8 @@ use App\Models\Ticket;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreTicketRequest;
 use App\Models\Category;
+use App\Http\Requests\UpdateTicketRequest;
+use App\Models\User;
 
 class TicketController extends Controller
 {
@@ -15,7 +17,7 @@ class TicketController extends Controller
     public function index()
     {
         $tickets = Ticket::with(['user','category', 'agent'])
-              ->latest()
+              ->latest('id')
               ->paginate(10);
          return view('tickets.index',compact('tickets'));     
     }
@@ -36,7 +38,7 @@ class TicketController extends Controller
     {
         $request->user()->tickets()->create($request->validated());
         return redirect()->route('tickets.index')
-        ->with('success', 'Ticket créer avec succès.');
+        ->with('success', 'Ticket crée avec succès.');
     }
 
     /**
@@ -44,7 +46,8 @@ class TicketController extends Controller
      */
     public function show(Ticket $ticket)
     {
-        //
+       $ticket->load(['user', 'category', 'agent']);
+       return view('tickets.show', compact('ticket'));
     }
 
     /**
@@ -52,15 +55,21 @@ class TicketController extends Controller
      */
     public function edit(Ticket $ticket)
     {
-        //
+        $categories = Category::orderBy('name')->get();
+        $agents = User::where('role', 'agent')->orderBy('name')->get();
+
+       return view('tickets.edit', compact('ticket', 'categories', 'agents'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Ticket $ticket)
+    public function update(UpdateTicketRequest $request, Ticket $ticket)
     {
-        //
+        $ticket->update($request->validated());
+
+       return redirect()->route('tickets.show', $ticket)
+        ->with('success', 'Ticket mis à jour avec succès.');
     }
 
     /**

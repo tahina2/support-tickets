@@ -22,8 +22,8 @@
             <tbody>
                 @forelse ($tickets as $ticket)
                 <tr class="border-b">
-                     <td class="p-2">{{$ticket->id }}</td>
-                     <td class="p-2">{{$ticket->title }}</td>
+                     <td class="p-2" >{{$ticket->id }}</td>
+                     <td class="p-2" ><a href="{{ route('tickets.show', $ticket) }}" class="text-indigo-600 hover:text-indigo-800 hover:underline font-medium">{{ $ticket->title }}</a></td>
                      <td class="p-2">{{$ticket->category->name }}</td>
                      <td class="p-2">{{$ticket->status }}</td>
                      <td class="p-2">{{$ticket->priority }}</td>
