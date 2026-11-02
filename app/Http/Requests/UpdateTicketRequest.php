@@ -25,11 +25,11 @@ class UpdateTicketRequest extends FormRequest
     {
         return [
              'title' => ['required', 'string', 'max:255'],
-        'description' => ['required', 'string'],
-        'category_id' => ['required', 'exists:categories,id'],
-        'priority' => ['required', 'in:low,medium,high'],
-        'status' => ['required', 'in:open,in_progress,resolved'],
-        'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('role', 'agent')],
+             'description' => ['required', 'string'],
+             'category_id' => ['required', 'exists:categories,id'],
+             'priority' => ['required', 'in:low,medium,high'],
+             'status' => ['required', 'in:open,in_progress,resolved'],
+             'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('role', 'agent')],
         ];
     }
 }

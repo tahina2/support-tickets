@@ -4,18 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Models\Ticket;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use App\Http\Requests\StoreTicketRequest;
 use App\Models\Category;
 use App\Http\Requests\UpdateTicketRequest;
 use App\Models\User;
+
 
 class TicketController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $user = $request->user();
         $tickets = Ticket::with(['user','category', 'agent'])
               ->latest('id')
               ->paginate(10);
@@ -46,6 +49,8 @@ class TicketController extends Controller
      */
     public function show(Ticket $ticket)
     {
+        
+       Gate::authorize('view', $ticket);
        $ticket->load(['user', 'category', 'agent']);
        return view('tickets.show', compact('ticket'));
     }
@@ -55,6 +60,7 @@ class TicketController extends Controller
      */
     public function edit(Ticket $ticket)
     {
+        Gate::authorize('update', $ticket);
         $categories = Category::orderBy('name')->get();
         $agents = User::where('role', 'agent')->orderBy('name')->get();
 
@@ -66,7 +72,8 @@ class TicketController extends Controller
      */
     public function update(UpdateTicketRequest $request, Ticket $ticket)
     {
-        $ticket->update($request->validated());
+         Gate::authorize('update', $ticket);
+         $ticket->update($request->validated());
 
        return redirect()->route('tickets.show', $ticket)
         ->with('success', 'Ticket mis à jour avec succès.');

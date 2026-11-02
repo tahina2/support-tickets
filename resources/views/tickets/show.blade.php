@@ -20,8 +20,9 @@
                 @if (session('success'))
                <p class="text-green-600 mb-4">{{ session('success') }}</p>
               @endif
+              @can('update', $ticket)
               <a href="{{ route('tickets.edit', $ticket) }}" class="border px-3 py-1 inline-block mb-4">Modifier</a>
-
+              @endcan
 
             </div>
         </div>
@@ -101,6 +102,7 @@
         </div>
 
     </div>
+      @can('delete', $ticket)
      <form method="POST" action="{{ route('tickets.destroy', $ticket) }}"
       onsubmit="return confirm('Supprimer définitivement ce ticket ?')"
       class="mt-6">
@@ -110,4 +112,5 @@
         Supprimer
     </button>
 </form>
+      @endcan
 </x-layouts::app>

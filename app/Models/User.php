@@ -68,6 +68,25 @@ implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(Ticket::class);
     }
+
+    public function isAdmin(): bool
+    {
+    return $this->role === 'admin';
+    }
+
+    public function isAgent(): bool
+    {
+    return $this->role === 'agent';
+    }
+
+    public function isClient(): bool
+    {
+    return $this->role === 'client';
+    }
+    public function isStaff(): bool
+    {
+        return $this->isAdmin() || $this->isAgent();
+    }
     
 }
 
