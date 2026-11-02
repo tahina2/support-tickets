@@ -113,4 +113,26 @@
     </button>
 </form>
       @endcan
+
+      <h2 class="text-lg font-semibold mt-8 mb-2">Commentaires ({{ $ticket->comments->count() }})</h2>
+
+<div class="space-y-3">
+    @forelse ($ticket->comments as $comment)
+        <div class="border p-3 rounded">
+            <p class="text-sm text-gray-500">
+                {{ $comment->user->name }} · {{ $comment->created_at->format('d/m/Y H:i') }}
+            </p>
+            <p>{{ $comment->body }}</p>
+        </div>
+    @empty
+        <p>Aucun commentaire pour le moment.</p>
+    @endforelse
+</div>
+
+<form method="POST" action="{{ route('tickets.comments.store', $ticket) }}" class="mt-4">
+    @csrf
+    <textarea name="body" rows="3" class="w-full border p-2" placeholder="Votre commentaire...">{{ old('body') }}</textarea>
+    @error('body') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
+    <button type="submit" class="border px-4 py-2 mt-2">Ajouter</button>
+</form>
 </x-layouts::app>

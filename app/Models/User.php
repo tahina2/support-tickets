@@ -87,6 +87,9 @@ implements MustVerifyEmail, PasskeyUser
     {
         return $this->isAdmin() || $this->isAgent();
     }
-    
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
 }
 

@@ -19,7 +19,7 @@ class TicketController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $tickets = Ticket::with(['user','category', 'agent'])
+        $tickets = Ticket::with(['user','category', 'agent', 'comments.user'])
               ->latest('id')
               ->paginate(10);
          return view('tickets.index',compact('tickets'));     
@@ -51,7 +51,7 @@ class TicketController extends Controller
     {
         
        Gate::authorize('view', $ticket);
-       $ticket->load(['user', 'category', 'agent']);
+       $ticket->load(['user', 'category', 'agent', 'comments.user']);
        return view('tickets.show', compact('ticket'));
     }
 
