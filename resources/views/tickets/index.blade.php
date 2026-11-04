@@ -54,6 +54,115 @@
             </div>
         @endif
 
+         {{-- Recherche et filtres --}}
+        <div class="mb-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+
+            <form action="{{ route('tickets.index') }}" method="GET">
+
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+
+                    {{-- Recherche --}}
+                    <div class="lg:col-span-2">
+                        <label for="search" class="mb-2 block text-sm font-medium text-slate-700">
+                            Rechercher un ticket
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="search"
+                            value="{{ request('search') }}"
+                            placeholder="Rechercher par titre..."
+                            class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        >
+                    </div>
+
+                    {{-- Statut --}}
+                    <div>
+                        <label for="status" class="mb-2 block text-sm font-medium text-slate-700">
+                            Statut
+                        </label>
+
+                        <select
+                            name="status"
+                            id="status"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        >
+                            <option value="">Tous les statuts</option>
+                            <option value="open" @selected(request('status') === 'open')>Ouvert</option>
+                            <option value="in_progress" @selected(request('status') === 'in_progress')>En cours</option>
+                            <option value="resolved" @selected(request('status') === 'resolved')>Résolu</option>
+                        </select>
+                    </div>
+
+                    {{-- Priorité --}}
+                    <div>
+                        <label for="priority" class="mb-2 block text-sm font-medium text-slate-700">
+                            Priorité
+                        </label>
+
+                        <select
+                            name="priority"
+                            id="priority"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        >
+                            <option value="">Toutes les priorités</option>
+                            <option value="low" @selected(request('priority') === 'low')>Basse</option>
+                            <option value="medium" @selected(request('priority') === 'medium')>Moyenne</option>
+                            <option value="high" @selected(request('priority') === 'high')>Haute</option>
+                        </select>
+                    </div>
+
+                    {{-- Catégorie --}}
+                    <div>
+                        <label for="category_id" class="mb-2 block text-sm font-medium text-slate-700">
+                            Catégorie
+                        </label>
+
+                        <select
+                            name="category_id"
+                            id="category_id"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        >
+                            <option value="">Toutes les catégories</option>
+
+                            @foreach ($categories as $category)
+                                <option
+                                    value="{{ $category->id }}"
+                                    @selected((string) request('category_id') === (string) $category->id)
+                                >
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                </div>
+
+                {{-- Boutons --}}
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+
+                    <button
+                        type="submit"
+                        class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                    >
+                        Rechercher
+                    </button>
+
+                    <a
+                        href="{{ route('tickets.index') }}"
+                        class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    >
+                        Réinitialiser
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
         {{-- Tableau des tickets --}}
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
 

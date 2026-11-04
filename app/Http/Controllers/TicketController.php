@@ -19,10 +19,30 @@ class TicketController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $tickets = Ticket::with(['user','category', 'agent', 'comments.user'])
-              ->latest('id')
-              ->paginate(10);
-         return view('tickets.index',compact('tickets'));     
+        $query = Ticket::with(['user','category', 'agent', 'comments.user']);
+
+         //Recherche par titre
+        if ($request->filled('search')){
+            $query->where('title', 'like','%' .$request->search .'%');
+        }
+        //Filtre par statut
+        if ($request->filled('statut')) {
+            $query->where('statut', $request->statut);
+        }
+
+        //Filtre par priorité
+        if ($request->filled('priority')) {
+            $query->where('priority', $request->priority);
+        }
+        $tickets = $query->latest('id')
+        ->paginate(10)
+        ->withQueryString();
+
+        $categories =
+    Category::orderBY('name')->get();
+
+    return view('tickets.index',
+    compact('tickets', 'categories'));
     }
     /**
      * Show the form for creating a new resource.
