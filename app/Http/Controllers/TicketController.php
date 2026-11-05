@@ -18,32 +18,38 @@ class TicketController extends Controller
      */
     public function index(Request $request)
     {
-        $user = $request->user();
-        $query = Ticket::with(['user','category', 'agent', 'comments.user']);
+          $user = $request->user();
 
-         //Recherche par titre
-        if ($request->filled('search')){
-            $query->where('title', 'like','%' .$request->search .'%');
-        }
-        //Filtre par statut
-        if ($request->filled('statut')) {
-            $query->where('statut', $request->statut);
-        }
+    $query = Ticket::with([
+        'user',
+        'category',
+        'agent',
+        'comments.user'
+    ]);
 
-        //Filtre par priorité
-        if ($request->filled('priority')) {
-            $query->where('priority', $request->priority);
-        }
-        $tickets = $query->latest('id')
+    // Recherche par titre
+    if ($request->filled('search')) {
+        $query->where('title', 'like', '%' . $request->search . '%');
+    }
+
+    // Filtre par statut
+    if ($request->filled('status')) {
+        $query->where('status', $request->status);
+    }
+
+    // Filtre par priorité
+    if ($request->filled('priority')) {
+        $query->where('priority', $request->priority);
+    }
+
+    $tickets = $query->latest('id')
         ->paginate(10)
         ->withQueryString();
 
-        $categories =
-    Category::orderBY('name')->get();
+    $categories = Category::orderBy('name')->get();
 
-    return view('tickets.index',
-    compact('tickets', 'categories'));
-    }
+    return view('tickets.index', compact('tickets', 'categories'));
+}
     /**
      * Show the form for creating a new resource.
      */

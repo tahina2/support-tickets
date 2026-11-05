@@ -180,96 +180,9 @@
             </form>
               </div>
 
-        {{-- Les 5 derniers tickets --}}
-        <div class="rounded-xl border border-gray-200 bg-white shadow-sm">
+       
 
-            <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-                <div>
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        Les 5 derniers tickets
-                    </h2>
-                    <p class="mt-1 text-sm text-gray-500">
-                        Les dernières demandes enregistrées.
-                    </p>
-                </div>
-
-                <a href="{{ route('tickets.index') }}"
-                   class="text-sm font-medium text-blue-600 hover:text-blue-700">
-                    Voir tous les tickets →
-                </a>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
-
-                    <thead class="bg-gray-50 text-gray-500">
-                        <tr>
-                            <th class="px-5 py-3 font-medium">Titre</th>
-                            <th class="px-5 py-3 font-medium">Catégorie</th>
-                            <th class="px-5 py-3 font-medium">Statut</th>
-                            <th class="px-5 py-3 font-medium">Priorité</th>
-                            <th class="px-5 py-3 font-medium">Auteur</th>
-                        </tr>
-                    </thead>
-
-                    <tbody class="divide-y divide-gray-100">
-
-                        @forelse ($recentTickets as $ticket)
-                            <tr class="hover:bg-gray-50">
-
-                                <td class="px-5 py-4">
-                                    <a href="{{ route('tickets.show', $ticket) }}"
-                                       class="font-medium text-gray-900 hover:text-blue-600">
-                                        {{ $ticket->title }}
-                                    </a>
-                                </td>
-
-                                <td class="px-5 py-4 text-gray-600">
-                                    {{ $ticket->category->name ?? 'Non définie' }}
-                                </td>
-
-                                <td class="px-5 py-4">
-                                    @if ($ticket->status === 'open')
-                                        <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
-                                            Ouvert
-                                        </span>
-                                    @elseif ($ticket->status === 'in_progress')
-                                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-700">
-                                            En cours
-                                        </span>
-                                    @elseif ($ticket->status === 'resolved')
-                                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
-                                            Résolu
-                                        </span>
-                                    @else
-                                        {{ $ticket->status }}
-                                    @endif
-                                </td>
-
-                                <td class="px-5 py-4">
-                                    @if ($ticket->priority === 'high')
-                                        <span class="font-medium text-red-600">Haute</span>
-                                    @elseif ($ticket->priority === 'medium')
-                                        <span class="font-medium text-amber-600">Moyenne</span>
-                                    @else
-                                        <span class="font-medium text-gray-500">Basse</span>
-                                    @endif
-                                </td>
-
-                                <td class="px-5 py-4 text-gray-600">
-                                    {{ $ticket->user->name ?? 'Inconnu' }}
-                                </td>
-
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="px-5 py-8 text-center text-gray-500">
-                                    Aucun ticket enregistré pour le moment.
-                                </td>
-                            </tr>
-                        @endforelse
-
-                    </tbody>
+                    
 
                 </table>
             </div>
