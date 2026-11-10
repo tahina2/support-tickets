@@ -7,7 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Models\Ticket;
 
 
-Route::view('/', 'welcome')->name('home');
+Route::view('/', 'landing')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
