@@ -13,6 +13,10 @@ class ExampleTest extends TestCase
     {
         $response = $this->get(route('home'));
 
-        $response->assertOk();
+        $response->assertOk()
+            ->assertSee('Chaque demande mérite une réponse claire.')
+            ->assertSee('Tout le suivi, au même endroit')
+            ->assertSee(route('login'), false)
+            ->assertSee(route('register'), false);
     }
 }
