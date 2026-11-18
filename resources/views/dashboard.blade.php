@@ -13,7 +13,7 @@
         </div>
 
         {{-- Cartes statistiques --}}
-        <div class="grid grid-cols-1 gap-4 ">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-gray-500">Total des tickets</p>

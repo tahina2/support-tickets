@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
-use App\Models\User;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         User::factory(3)->create(['role' => 'agent']);
         User::factory(10)->create(['role' => 'client']);
 
-        foreach (['Technique', 'Facturation', 'Compte', 'Autre'] as $name) {
+        foreach (['Technique', 'Facturation', 'Compte', 'Profil utilisateur', 'Autre'] as $name) {
             $category = Category::firstOrCreate(['name' => $name]);
 
             Ticket::factory(50)->create(['category_id' => $category->id]);

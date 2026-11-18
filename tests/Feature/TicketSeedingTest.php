@@ -76,4 +76,51 @@ class TicketSeedingTest extends TestCase
             ])
             ->assertSessionHasErrors('title');
     }
+
+    public function test_user_profile_category_is_available_when_creating_a_ticket(): void
+    {
+        $client = User::factory()->create(['role' => 'client']);
+        $category = Category::where('name', 'Profil utilisateur')->firstOrFail();
+
+        $this->actingAs($client)
+            ->get(route('tickets.create'))
+            ->assertOk()
+            ->assertSee('Profil utilisateur');
+
+        $this->post(route('tickets.store'), [
+            'title' => 'Mise à jour du profil utilisateur',
+            'description' => 'Je ne peux pas mettre à jour mon profil.',
+            'category_id' => $category->id,
+            'priority' => 'medium',
+        ])->assertRedirect(route('tickets.index'));
+
+        $this->assertDatabaseHas('tickets', [
+            'title' => 'Mise à jour du profil utilisateur',
+            'category_id' => $category->id,
+        ]);
+    }
+
+    public function test_ticket_list_can_be_filtered_by_category(): void
+    {
+        $client = User::factory()->create(['role' => 'client']);
+        $profileCategory = Category::where('name', 'Profil utilisateur')->firstOrFail();
+        $technicalCategory = Category::create(['name' => 'Technique']);
+
+        Ticket::factory()->create([
+            'user_id' => $client->id,
+            'category_id' => $profileCategory->id,
+            'title' => 'Demande de profil',
+        ]);
+        Ticket::factory()->create([
+            'user_id' => $client->id,
+            'category_id' => $technicalCategory->id,
+            'title' => 'Demande technique',
+        ]);
+
+        $this->actingAs($client)
+            ->get(route('tickets.index', ['category_id' => $profileCategory->id]))
+            ->assertOk()
+            ->assertSee('Demande de profil')
+            ->assertDontSee('Demande technique');
+    }
 }

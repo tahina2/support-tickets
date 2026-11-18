@@ -95,6 +95,7 @@
 
                 </div>
 
+                @if (auth()->user()->isStaff())
                 {{-- Statut et agent --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
@@ -145,6 +146,7 @@
                     </div>
 
                 </div>
+                @endif
 
                 {{-- Description --}}
                 <div>
@@ -178,21 +180,6 @@
                 </div>
 
             </form>
-              </div>
-
-       
-
-                    
-
-                </table>
-            </div>
-
-        </div>
-
-    </div>
-
-</x-layouts::app>
         </div>
     </div>
-
 </x-layouts::app>

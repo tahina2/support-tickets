@@ -247,6 +247,63 @@
 
         </div>
 
+        {{-- Pièces jointes --}}
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-6 py-5">
+                <h2 class="text-lg font-semibold text-slate-900">
+                    Pièces jointes
+                    <span class="ml-2 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-600">
+                        {{ $ticket->attachments->count() }}
+                    </span>
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">Fichiers privés accessibles uniquement aux participants autorisés.</p>
+            </div>
+
+            @if ($ticket->attachments->isNotEmpty())
+                <ul class="divide-y divide-slate-100 px-6">
+                    @foreach ($ticket->attachments as $attachment)
+                        <li class="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-800">{{ $attachment->original_name }}</p>
+                                <p class="mt-1 text-xs text-slate-500">
+                                    Ajouté par {{ $attachment->user?->name ?? 'un utilisateur' }}
+                                    · {{ number_format($attachment->size / 1024, 0, ',', ' ') }} Ko
+                                    · {{ $attachment->created_at->format('d/m/Y H:i') }}
+                                </p>
+                            </div>
+                            <a href="{{ route('tickets.attachments.download', [$ticket, $attachment]) }}"
+                               class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                                Télécharger
+                                <span aria-hidden="true">↓</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="px-6 py-5 text-sm text-slate-500">Aucune pièce jointe pour le moment.</p>
+            @endif
+
+            <form method="POST" action="{{ route('tickets.attachments.store', $ticket) }}" enctype="multipart/form-data" class="border-t border-slate-100 bg-slate-50 p-6">
+                @csrf
+                <label for="attachments" class="block text-sm font-semibold text-slate-800">Ajouter des fichiers</label>
+                <p class="mt-1 text-xs text-slate-500">Jusqu’à 5 fichiers de 10 Mo chacun : PDF, images, texte, Word ou Excel.</p>
+                <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <input id="attachments" name="attachments[]" type="file" multiple
+                           accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.doc,.docx,.xls,.xlsx"
+                           class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-white file:px-4 file:py-2 file:font-semibold file:text-indigo-700 file:ring-1 file:ring-slate-200">
+                    <button type="submit" class="shrink-0 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+                        Envoyer les fichiers
+                    </button>
+                </div>
+                @error('attachments')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+                @error('attachments.*')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </form>
+        </div>
+
         {{-- Commentaires --}}
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
 

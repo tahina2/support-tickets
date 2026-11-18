@@ -27,8 +27,8 @@ class TicketFactory extends Factory
             'user_id' => fn () => User::where('role', 'client')->inRandomOrder()->value('id'),
             'category_id' => fn () => Category::inRandomOrder()->value('id'),
             'assigned_to' => fn () => fake()->boolean(60)
-            ?User::where('role', 'agent')->inRandomOrder()->value('id')
-            :null,
+            ? User::where('role', 'agent')->inRandomOrder()->value('id')
+            : null,
 
         ];
     }

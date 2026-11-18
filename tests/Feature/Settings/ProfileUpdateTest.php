@@ -18,6 +18,18 @@ class ProfileUpdateTest extends TestCase
         $this->get(route('profile.edit'))->assertOk();
     }
 
+    public function test_profile_photo_is_shown_in_the_sidebar_menu(): void
+    {
+        $user = User::factory()->create([
+            'avatar' => 'img/avatars/profile.jpg',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee(asset('storage/img/avatars/profile.jpg'), false);
+    }
+
     public function test_profile_information_can_be_updated(): void
     {
         $user = User::factory()->create();

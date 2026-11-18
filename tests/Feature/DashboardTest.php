@@ -22,6 +22,8 @@ class DashboardTest extends TestCase
         $this->actingAs($user);
 
         $response = $this->get(route('dashboard'));
-        $response->assertOk();
+        $response
+            ->assertOk()
+            ->assertSee('sm:grid-cols-2 xl:grid-cols-4', false);
     }
 }

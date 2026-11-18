@@ -9,8 +9,8 @@ class Category extends Model
 {
     protected $fillable = ['name'];
 
-     public function tickets(): HasMany
-     {
+    public function tickets(): HasMany
+    {
         return $this->hasMany(Ticket::class);
-     }
+    }
 }

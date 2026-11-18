@@ -13,7 +13,7 @@ class UpdateTicketRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()?->can('update', $this->route('ticket')) ?? false;
     }
 
     /**
@@ -23,13 +23,25 @@ class UpdateTicketRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-             'title' => ['required', 'string', 'max:255'],
-             'description' => ['required', 'string'],
-             'category_id' => ['required', 'exists:categories,id'],
-             'priority' => ['required', 'in:low,medium,high'],
-             'status' => ['required', 'in:open,in_progress,resolved'],
-             'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('role', 'agent')],
+        $rules = [
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'priority' => ['required', 'in:low,medium,high'],
         ];
+
+        if ($this->user()?->isStaff()) {
+            $rules['status'] = ['required', 'in:open,in_progress,resolved'];
+            $rules['assigned_to'] = [
+                'nullable',
+                Rule::exists('users', 'id')->where('role', 'agent'),
+            ];
+
+            if ($this->user()->isAgent()) {
+                $rules['assigned_to'][] = Rule::in([$this->user()->id]);
+            }
+        }
+
+        return $rules;
     }
 }

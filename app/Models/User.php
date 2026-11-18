@@ -7,6 +7,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -14,16 +15,13 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-
-
 
 /**
  * @property int $id
  * @property string $name
  * @property string $email
  * @property Carbon|null $email_verified_at
- * @property string $password
+ * @property string $password                                                                                                                   
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property Carbon|null $two_factor_confirmed_at
@@ -31,11 +29,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable([                                                
+    'name',
+    'email',
+    'password',
+    'google_id',
+    'google_avatar',
+    'avatar',
+])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class User extends Authenticatable 
-
-implements MustVerifyEmail, PasskeyUser
+class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
@@ -53,6 +56,13 @@ implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    public function getProfilePhotoAttribute(): ?string
+    {
+        return $this->avatar
+            ? asset('storage/'.$this->avatar)
+            : $this->google_avatar;
+    }
+
     /**
      * Get the user's initials
      */
@@ -64,6 +74,7 @@ implements MustVerifyEmail, PasskeyUser
             ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
             : $initials;
     }
+
     public function tickets(): HasMany
     {
         return $this->hasMany(Ticket::class);
@@ -71,25 +82,31 @@ implements MustVerifyEmail, PasskeyUser
 
     public function isAdmin(): bool
     {
-    return $this->role === 'admin';
+        return $this->role === 'admin';
     }
 
     public function isAgent(): bool
     {
-    return $this->role === 'agent';
+        return $this->role === 'agent';
     }
 
     public function isClient(): bool
     {
-    return $this->role === 'client';
+        return $this->role === 'client';
     }
+
     public function isStaff(): bool
     {
         return $this->isAdmin() || $this->isAgent();
     }
+
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
     }
-}
 
+    public function assignedTickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class, 'assigned_to');
+    }
+}

@@ -1,6 +1,6 @@
 <x-layouts::app title="Tickets">
 
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
 
         {{-- En-tête --}}
         <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -54,11 +54,11 @@
             </div>
         @endif
 
-         {{-- Recherche et filtres --}}
-        <div class="mb-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-<form action="{{ route('tickets.index') }}" method="GET">
 
-    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+{{-- Recherche et filtres --}}
+<div class="mb-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+
+    <form action="{{ route('tickets.index') }}" method="GET">
 
         {{-- En-tête --}}
         <div class="mb-5 flex items-center gap-3">
@@ -93,7 +93,7 @@
                     name="search"
                     id="search"
                     value="{{ request('search') }}"
-                    placeholder="Rechercher par titre..."
+                   placeholder="Rechercher par titre ou description..."
                     class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
                 >
             </div>
@@ -186,11 +186,11 @@
             </div>
         </div>
 
-    </div>
+    </form>
 
-</form>
+</div>
 
-        </div>
+
 
 
         {{-- Tableau des tickets --}}
@@ -262,7 +262,19 @@
                     'bg-amber-500' => !in_array($status, ['open', 'in_progress', 'resolved']),
                 ])></span>
 
-                {{ ucfirst(str_replace('_', ' ', $status)) }}
+                {{ match($status) {
+
+               'open' => 'Ouvert',
+
+              'in_progress' => 'En cours',
+
+              'resolved' => 'Résolu',
+
+              'closed' => 'Fermé',
+
+            default => ucfirst($status),
+
+            } }}
             </span>
         </td>
 
@@ -275,7 +287,19 @@
                 'bg-slate-100 text-slate-600 ring-1 ring-slate-200' => $priority === 'low',
                 'bg-gray-100 text-gray-700 ring-1 ring-gray-200' => !in_array($priority, ['high', 'medium', 'low']),
             ])>
-                {{ ucfirst($priority) }}
+                {{ match($priority) {
+
+               'low' => 'Basse',
+
+              'medium' => 'Moyenne',
+
+               'high' => 'Haute',
+
+              'urgent' => 'Urgente',
+
+             default => ucfirst($priority),
+
+             } }}
             </span>
         </td>
 
