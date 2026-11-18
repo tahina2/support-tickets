@@ -82,11 +82,11 @@
                     </span>
 
                     <h1 class="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                        Gérez vos demandes de support
-                        <span class="text-indigo-600">en toute simplicité.</span>
+                        Chaque demande mérite une réponse claire.
                     </h1>
 
                     <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+                        <span class="font-semibold text-indigo-600">Tout le suivi, au même endroit.</span>
                         Avec SupportDesk, créez vos tickets, suivez leur évolution et échangez facilement avec votre équipe depuis une seule plateforme.
                     </p>
 
