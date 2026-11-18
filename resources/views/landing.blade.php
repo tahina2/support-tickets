@@ -1,227 +1,476 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Centralisez vos demandes d'assistance, suivez leur avancement et échangez avec votre équipe depuis un espace simple et sécurisé.">
-        <title>{{ config('app.name', 'SupportDesk') }} — Un support clair, de bout en bout</title>
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="bg-white font-sans text-slate-900 antialiased">
-        <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-indigo-700 focus:shadow-lg">
-            Aller au contenu
-        </a>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SupportDesk : une plateforme simple pour créer, gérer et suivre vos demandes de support.">
+    <meta name="theme-color" content="#ffffff">
 
-        <header class="border-b border-slate-200/80 bg-white">
-            <nav aria-label="Navigation principale" class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-                <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="{{ config('app.name', 'SupportDesk') }} — accueil">
-                    <span class="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-200">
-                        <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
-                            <path d="M5 6.75A2.75 2.75 0 0 1 7.75 4h8.5A2.75 2.75 0 0 1 19 6.75v6.5A2.75 2.75 0 0 1 16.25 16h-4.1l-4.9 3.5V16h-.5A2.75 2.75 0 0 1 4 13.25v-6.5A2.75 2.75 0 0 1 6.75 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
+    <title>{{ config('app.name', 'SupportDesk') }} — Gestion des tickets</title>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body class="bg-white font-sans text-slate-800 antialiased">
+
+    {{-- Navigation --}}
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+
+            {{-- Logo --}}
+            <a href="{{ route('home') }}" class="flex items-center gap-3">
+                <span class="flex size-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M5 5h14v11H12l-5 4v-4H5z" stroke-linejoin="round"/>
+                        <path d="M9 9h6M9 12h4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+
+                <span>
+                    <span class="block text-xl font-bold tracking-tight text-slate-900">
+                        Support<span class="text-indigo-600">Desk</span>
                     </span>
-                    <span class="text-lg font-bold tracking-tight">{{ config('app.name', 'SupportDesk') }}</span>
-                </a>
+                    <span class="block text-xs text-slate-500">Votre espace de support</span>
+                </span>
+            </a>
 
-                <div class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-                    <a href="#fonctionnalites" class="transition hover:text-indigo-700">Fonctionnalités</a>
-                    <a href="#comment-ca-marche" class="transition hover:text-indigo-700">Comment ça marche</a>
-                    <a href="#securite" class="transition hover:text-indigo-700">Sécurité</a>
-                </div>
+            {{-- Menu --}}
+            <div class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+                <a href="#accueil" class="transition hover:text-indigo-600">Accueil</a>
+                <a href="#fonctionnalites" class="transition hover:text-indigo-600">Fonctionnalités</a>
+                <a href="#fonctionnement" class="transition hover:text-indigo-600">Comment ça marche</a>
+                <a href="#contact" class="transition hover:text-indigo-600">Contact</a>
+            </div>
 
-                <div class="flex items-center gap-3">
-                    @auth
-                        <a href="{{ route('dashboard') }}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                            Ouvrir mon espace
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="hidden rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:inline-flex">
-                            Se connecter
-                        </a>
-                        <a href="{{ route('register') }}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                            Créer un compte
-                        </a>
-                    @endauth
-                </div>
-            </nav>
-        </header>
+            {{-- Boutons --}}
+            <div class="flex items-center gap-2">
+                @auth
+                    <a href="{{ route('dashboard') }}"
+                       class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+                        Mon espace →
+                    </a>
+                @else
+                    <a href="{{ route('login') }}"
+                       class="hidden rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:inline-flex">
+                        Connexion
+                    </a>
 
-        <main id="contenu">
-            <section class="relative isolate overflow-hidden bg-slate-950">
-                <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-700/40 via-slate-950 to-slate-950"></div>
-                <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-                    <div class="max-w-2xl">
-                        <span class="inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-indigo-400/10 px-3.5 py-1.5 text-sm font-medium text-indigo-200">
-                            <span class="size-2 rounded-full bg-emerald-400"></span>
-                            Le support, sans demandes perdues
-                        </span>
-                        <h1 class="mt-7 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                            Chaque demande mérite une réponse claire.
-                        </h1>
-                        <p class="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-                            Centralisez les demandes, gardez le fil des échanges et sachez à tout moment où en est chaque ticket — dans un espace simple pour vos clients et votre équipe.
-                        </p>
-                        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                            @auth
-                                <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 focus:ring-offset-slate-950">
-                                    Accéder à mon espace
-                                    <span aria-hidden="true">→</span>
-                                </a>
-                            @else
-                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 focus:ring-offset-slate-950">
-                                    Déposer une demande
-                                    <span aria-hidden="true">→</span>
-                                </a>
-                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
-                                    J’ai déjà un compte
-                                </a>
-                            @endauth
-                        </div>
-                        <p class="mt-5 text-sm text-slate-400">Un espace dédié pour suivre vos demandes et retrouver chaque échange.</p>
-                    </div>
+                    <a href="{{ route('register') }}"
+                       class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+                        S'inscrire
+                    </a>
+                @endauth
+            </div>
+        </nav>
+    </header>
 
-                    <div class="mx-auto w-full max-w-xl">
-                        <div class="rounded-2xl border border-white/10 bg-white p-5 shadow-2xl shadow-black/30 sm:p-7">
-                            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
-                                <div>
-                                    <p class="text-sm font-medium text-slate-500">Aperçu d’une demande</p>
-                                    <h2 class="mt-1 text-lg font-bold text-slate-900">Accès à mon espace</h2>
-                                </div>
-                                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
-                                    <span class="size-1.5 rounded-full bg-amber-500"></span>
-                                    En cours
-                                </span>
-                            </div>
-                            <div class="space-y-5 py-6">
-                                <div class="flex gap-3">
-                                    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">M</span>
-                                    <div class="rounded-xl rounded-tl-sm bg-slate-50 p-4">
-                                        <p class="text-sm leading-6 text-slate-700">Bonjour, je n’arrive plus à accéder à mon espace depuis ce matin. Pouvez-vous m’aider ?</p>
-                                        <p class="mt-2 text-xs text-slate-400">Message du client · Aujourd’hui</p>
-                                    </div>
-                                </div>
-                                <div class="flex justify-end gap-3">
-                                    <div class="rounded-xl rounded-tr-sm bg-indigo-50 p-4">
-                                        <p class="text-sm leading-6 text-slate-700">Bonjour, nous vérifions votre accès et revenons vers vous ici dès que possible.</p>
-                                        <p class="mt-2 text-xs text-slate-400">Réponse du support · Aujourd’hui</p>
-                                    </div>
-                                    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">S</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
-                                <span>Ticket #2048</span>
-                                <span>Priorité normale</span>
-                            </div>
-                        </div>
-                        <p class="mt-4 text-center text-xs text-slate-400">Illustration de l’espace de suivi</p>
-                    </div>
-                </div>
-            </section>
 
-            <section id="fonctionnalites" class="scroll-mt-12 py-20 sm:py-24">
-                <div class="mx-auto max-w-7xl px-5 sm:px-8">
-                    <div class="mx-auto max-w-2xl text-center">
-                        <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">Un support bien organisé</p>
-                        <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Tout le suivi, au même endroit</h2>
-                        <p class="mt-4 text-lg leading-8 text-slate-600">Les outils essentiels pour transformer une demande en résolution, sans perdre le contexte.</p>
-                    </div>
+    <main>
 
-                    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-                        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <span class="flex size-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" class="size-5"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-4-7 4V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                            </span>
-                            <h3 class="mt-5 font-semibold text-slate-900">Demandes centralisées</h3>
-                            <p class="mt-2 text-sm leading-6 text-slate-600">Créez un ticket avec un sujet, une description et une catégorie pour que la demande soit facile à comprendre.</p>
-                        </article>
-                        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <span class="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" class="size-5"><path d="M12 3v9l6 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
-                            </span>
-                            <h3 class="mt-5 font-semibold text-slate-900">Statuts faciles à suivre</h3>
-                            <p class="mt-2 text-sm leading-6 text-slate-600">Repérez rapidement les demandes ouvertes, en cours ou résolues et gardez une vue claire sur leur progression.</p>
-                        </article>
-                        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <span class="flex size-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" class="size-5"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                            </span>
-                            <h3 class="mt-5 font-semibold text-slate-900">Priorités visibles</h3>
-                            <p class="mt-2 text-sm leading-6 text-slate-600">Ajoutez un niveau de priorité pour aider l’équipe à organiser le traitement des demandes.</p>
-                        </article>
-                        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <span class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" class="size-5"><path d="M5 6.75A2.75 2.75 0 0 1 7.75 4h8.5A2.75 2.75 0 0 1 19 6.75v6.5A2.75 2.75 0 0 1 16.25 16h-4.1l-4.9 3.5V16h-.5A2.75 2.75 0 0 1 4 13.25v-6.5A2.75 2.75 0 0 1 6.75 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                            </span>
-                            <h3 class="mt-5 font-semibold text-slate-900">Échanges conservés</h3>
-                            <p class="mt-2 text-sm leading-6 text-slate-600">Retrouvez les réponses et commentaires dans le ticket, avec le contexte de la demande.</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
+        {{-- Accueil --}}
+        <section id="accueil" class="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-slate-50">
 
-            <section id="comment-ca-marche" class="scroll-mt-12 border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
-                <div class="mx-auto max-w-7xl px-5 sm:px-8">
-                    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-                        <div>
-                            <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">Simple pour tout le monde</p>
-                            <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">De la demande à la solution, sans détour.</h2>
-                            <p class="mt-5 text-lg leading-8 text-slate-600">Chaque échange reste rattaché à sa demande. Le client et l’équipe partagent ainsi une même vue de l’avancement.</p>
-                            @guest
-                                <a href="{{ route('register') }}" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
-                                    Commencer maintenant <span aria-hidden="true">→</span>
-                                </a>
-                            @endguest
-                        </div>
-                        <ol class="space-y-4">
-                            <li class="flex gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">01</span>
-                                <div><h3 class="font-semibold text-slate-900">Décrivez votre besoin</h3><p class="mt-1 text-sm leading-6 text-slate-600">Créez un compte, choisissez une catégorie et expliquez votre demande.</p></div>
-                            </li>
-                            <li class="flex gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">02</span>
-                                <div><h3 class="font-semibold text-slate-900">Suivez son évolution</h3><p class="mt-1 text-sm leading-6 text-slate-600">Consultez le statut et retrouvez toutes les informations depuis votre espace.</p></div>
-                            </li>
-                            <li class="flex gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">03</span>
-                                <div><h3 class="font-semibold text-slate-900">Continuez la conversation</h3><p class="mt-1 text-sm leading-6 text-slate-600">Répondez dans le ticket pour garder un historique clair jusqu’à la résolution.</p></div>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
-            </section>
+            <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
 
-            <section id="securite" class="scroll-mt-12 py-20 sm:py-24">
-                <div class="mx-auto max-w-5xl px-5 sm:px-8">
-                    <div class="rounded-3xl bg-indigo-950 px-7 py-10 text-center sm:px-12 sm:py-14">
-                        <span class="mx-auto flex size-12 items-center justify-center rounded-2xl bg-white/10 text-indigo-200" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" class="size-6"><path d="M12 3 5 6v5c0 4.6 2.9 8.3 7 10 4.1-1.7 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </span>
-                        <h2 class="mt-5 text-2xl font-bold text-white sm:text-3xl">Un espace privé pour vos demandes</h2>
-                        <p class="mx-auto mt-4 max-w-2xl leading-7 text-indigo-100/80">Connectez-vous pour retrouver vos tickets et leurs échanges. Chaque utilisateur accède à son espace sécurisé.</p>
-                        @guest
-                            <a href="{{ route('register') }}" class="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-indigo-950 transition hover:bg-indigo-50">
-                                Créer mon compte
+                {{-- Présentation --}}
+                <div>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm">
+                        <span class="size-2 rounded-full bg-emerald-500"></span>
+                        Une gestion simple et efficace
+                    </span>
+
+                    <h1 class="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+                        Gérez vos demandes de support
+                        <span class="text-indigo-600">en toute simplicité.</span>
+                    </h1>
+
+                    <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+                        Avec SupportDesk, créez vos tickets, suivez leur évolution et échangez facilement avec votre équipe depuis une seule plateforme.
+                    </p>
+
+                    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+
+                        @auth
+                            <a href="{{ route('dashboard') }}"
+                               class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-indigo-700">
+                                Accéder à mon espace
+                                <span>→</span>
                             </a>
-                        @endguest
+                        @else
+                            <a href="{{ route('register') }}"
+                               class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-indigo-700">
+                                Commencer maintenant
+                                <span>→</span>
+                            </a>
+
+                            <a href="{{ route('login') }}"
+                               class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:bg-slate-50">
+                                Se connecter
+                            </a>
+                        @endauth
+
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-5 text-sm text-slate-500">
+                        <span class="flex items-center gap-2">
+                            <span class="text-emerald-500">✓</span>
+                            Facile à utiliser
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                            <span class="text-emerald-500">✓</span>
+                            Suivi organisé
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                            <span class="text-emerald-500">✓</span>
+                            Espace sécurisé
+                        </span>
                     </div>
                 </div>
-            </section>
-        </main>
 
-        <footer class="border-t border-slate-200 bg-slate-50">
-            <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                <p>© {{ date('Y') }} {{ config('app.name', 'SupportDesk') }}. Tous droits réservés.</p>
-                <div class="flex items-center gap-5">
-                    @guest
-                        <a href="{{ route('login') }}" class="transition hover:text-indigo-700">Connexion</a>
-                        <a href="{{ route('register') }}" class="transition hover:text-indigo-700">Inscription</a>
-                    @else
-                        <a href="{{ route('dashboard') }}" class="transition hover:text-indigo-700">Mon espace</a>
-                    @endguest
+
+                {{-- Aperçu visuel --}}
+                <div class="relative mx-auto w-full max-w-xl">
+
+                    <div class="absolute -inset-5 rounded-[2rem] bg-indigo-100/70 blur-3xl"></div>
+
+                    <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-indigo-100">
+
+                        {{-- Barre supérieure --}}
+                        <div class="flex items-center justify-between border-b border-slate-100 px-6 py-5">
+                            <div>
+                                <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Tableau de bord</p>
+                                <h2 class="mt-1 text-lg font-bold text-slate-900">Bienvenue sur SupportDesk</h2>
+                            </div>
+
+                            <span class="flex size-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        {{-- Statistiques --}}
+                        <div class="grid grid-cols-2 gap-4 p-6">
+
+                            <div class="rounded-xl bg-indigo-50 p-4">
+                                <p class="text-sm font-medium text-indigo-700">Total des tickets</p>
+                                <p class="mt-3 text-3xl font-bold text-indigo-900">128</p>
+                                <p class="mt-1 text-xs text-indigo-500">Demandes enregistrées</p>
+                            </div>
+
+                            <div class="rounded-xl bg-amber-50 p-4">
+                                <p class="text-sm font-medium text-amber-700">En cours</p>
+                                <p class="mt-3 text-3xl font-bold text-amber-900">24</p>
+                                <p class="mt-1 text-xs text-amber-600">En traitement</p>
+                            </div>
+
+                            <div class="rounded-xl bg-sky-50 p-4">
+                                <p class="text-sm font-medium text-sky-700">Ouverts</p>
+                                <p class="mt-3 text-3xl font-bold text-sky-900">18</p>
+                                <p class="mt-1 text-xs text-sky-600">En attente</p>
+                            </div>
+
+                            <div class="rounded-xl bg-emerald-50 p-4">
+                                <p class="text-sm font-medium text-emerald-700">Résolus</p>
+                                <p class="mt-3 text-3xl font-bold text-emerald-900">86</p>
+                                <p class="mt-1 text-xs text-emerald-600">Terminés</p>
+                            </div>
+
+                        </div>
+
+                        {{-- Exemple de ticket --}}
+                        <div class="border-t border-slate-100 p-6">
+
+                            <div class="mb-4 flex items-center justify-between">
+                                <h3 class="font-bold text-slate-900">Demandes récentes</h3>
+                                <span class="text-xs font-medium text-indigo-600">Exemple</span>
+                            </div>
+
+                            <div class="space-y-4">
+
+                                <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-100 p-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex size-10 items-center justify-center rounded-lg bg-indigo-100 font-bold text-indigo-700">#01</span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-800">Problème de connexion</p>
+                                            <p class="text-xs text-slate-500">Assistance technique</p>
+                                        </div>
+                                    </div>
+
+                                    <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
+                                        En cours
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-100 p-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex size-10 items-center justify-center rounded-lg bg-emerald-100 font-bold text-emerald-700">#02</span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-800">Demande d'information</p>
+                                            <p class="text-xs text-slate-500">Service client</p>
+                                        </div>
+                                    </div>
+
+                                    <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                        Résolu
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="relative mt-4 text-center text-xs text-slate-400">
+                        Aperçu illustratif du tableau de bord
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        {{-- Fonctionnalités --}}
+        <section id="fonctionnalites" class="scroll-mt-24 py-20 sm:py-24">
+
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">
+                        Nos fonctionnalités
+                    </p>
+
+                    <h2 class="mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                        Tout ce qu'il faut pour bien gérer vos tickets
+                    </h2>
+
+                    <p class="mt-5 leading-7 text-slate-600">
+                        Une solution pratique pour organiser les demandes et améliorer le suivi du support.
+                    </p>
+                </div>
+
+
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+                    {{-- Fonctionnalité 1 --}}
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60">
+
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
+                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+
+                        <h3 class="mt-6 font-bold text-slate-900">Créer des tickets</h3>
+
+                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                            Enregistrez facilement vos demandes avec une description et une catégorie.
+                        </p>
+                    </article>
+
+
+                    {{-- Fonctionnalité 2 --}}
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60">
+
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-600 group-hover:text-white">
+                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+
+                        <h3 class="mt-6 font-bold text-slate-900">Suivre les statuts</h3>
+
+                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                            Consultez les demandes ouvertes, en cours et résolues.
+                        </p>
+                    </article>
+
+
+                    {{-- Fonctionnalité 3 --}}
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60">
+
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600 transition group-hover:bg-amber-500 group-hover:text-white">
+                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+
+                        <h3 class="mt-6 font-bold text-slate-900">Gérer les priorités</h3>
+
+                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                            Identifiez les demandes importantes pour mieux organiser le travail.
+                        </p>
+                    </article>
+
+
+                    {{-- Fonctionnalité 4 --}}
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60">
+
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600 transition group-hover:bg-sky-600 group-hover:text-white">
+                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M5 5h14v11H12l-5 4v-4H5z" stroke-linejoin="round"/>
+                                <path d="M9 9h6M9 12h4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+
+                        <h3 class="mt-6 font-bold text-slate-900">Communiquer facilement</h3>
+
+                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                            Retrouvez les commentaires et les réponses directement dans chaque ticket.
+                        </p>
+                    </article>
+
                 </div>
             </div>
-        </footer>
-    </body>
+        </section>
+
+
+        {{-- Fonctionnement --}}
+        <section id="fonctionnement" class="scroll-mt-24 border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">
+                        Comment ça marche ?
+                    </p>
+
+                    <h2 class="mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                        Trois étapes pour commencer
+                    </h2>
+
+                    <p class="mt-4 leading-7 text-slate-600">
+                        Un fonctionnement simple pour les clients et les agents de support.
+                    </p>
+                </div>
+
+
+                <div class="mt-14 grid gap-8 md:grid-cols-3">
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">01</span>
+
+                        <h3 class="mt-6 text-lg font-bold text-slate-900">
+                            Créez votre demande
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            Inscrivez-vous et décrivez votre problème en créant un nouveau ticket.
+                        </p>
+                    </div>
+
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">02</span>
+
+                        <h3 class="mt-6 text-lg font-bold text-slate-900">
+                            Suivez son évolution
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            Consultez le statut de votre demande et recevez les notifications.
+                        </p>
+                    </div>
+
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                        <span class="flex size-12 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">03</span>
+
+                        <h3 class="mt-6 text-lg font-bold text-slate-900">
+                            Échangez avec notre équipe
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            Recevez une réponse et échangez avec l’équipe de support jusqu’à la résolution de votre demande.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        {{-- Contact --}}
+        <section id="contact" class="scroll-mt-24 bg-white py-20 sm:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">
+                        Contact
+                    </p>
+
+                    <h2 class="mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                        Besoin d’aide ? Parlons-en.
+                    </h2>
+
+                    <p class="mt-4 leading-7 text-slate-600">
+                        Contactez le créateur de SupportDesk pour toute question ou demande d’assistance.
+                    </p>
+                </div>
+
+                <div class="mx-auto mt-10 flex max-w-4xl flex-col gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-slate-50 p-8 shadow-lg shadow-indigo-100/50 sm:p-10 md:flex-row md:items-center md:justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
+                            <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M5 5h14v11H12l-5 4v-4H5z" stroke-linejoin="round"/>
+                                <path d="M9 9h6M9 12h4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-medium text-indigo-600">Créateur de SupportDesk</p>
+                            <h3 class="mt-1 text-xl font-bold text-slate-900">Tahina Andriamamonjy</h3>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-4 text-sm">
+                        <a href="tel:+261387135965" class="inline-flex items-center gap-3 font-semibold text-slate-700 transition hover:text-indigo-600">
+                            <span class="flex size-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm" aria-hidden="true">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1C10 20 4 14 4 5a1 1 0 0 1 1-1Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="block text-xs font-medium text-slate-500">Téléphone</span>
+                                0387135965
+                            </span>
+                        </a>
+
+                        <a href="mailto:notahinaandria94@gmail.com" class="inline-flex items-center gap-3 font-semibold text-slate-700 transition hover:text-indigo-600">
+                            <span class="flex size-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm" aria-hidden="true">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                    <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="block text-xs font-medium text-slate-500">E-mail</span>
+                                notahinaandria94@gmail.com
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="border-t border-slate-200 bg-slate-50">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 text-sm text-slate-500 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 font-semibold text-slate-700 transition hover:text-indigo-600">
+                <span class="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M5 5h14v11H12l-5 4v-4H5z" stroke-linejoin="round"/>
+                        <path d="M9 9h6M9 12h4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>Support<span class="text-indigo-600">Desk</span></span>
+            </a>
+
+            <p>Créé par Tahina Andriamamonjy · <a href="mailto:notahinaandria94@gmail.com" class="transition hover:text-indigo-600">notahinaandria94@gmail.com</a> · <a href="tel:+261387135965" class="transition hover:text-indigo-600">0387135965</a></p>
+        </div>
+    </footer>
+</body>
 </html>
