@@ -68,8 +68,7 @@
                         aria-label="Fermer"
                         class="flex size-9 items-center justify-center rounded-lg text-slate-400 transition 
                         hover:bg-red-50 hover:text-ref-600">
-                       
-                        
+                        <x-lucide-icon name="x" class="size-4" />
                     </button>
                 </flux:modal.close>
 

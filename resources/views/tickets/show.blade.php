@@ -15,16 +15,7 @@
                 <a href="{{ route('tickets.index') }}"
                    class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-indigo-600">
 
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         class="h-4 w-4"
-                         fill="none"
-                         viewBox="0 0 24 24"
-                         stroke="currentColor">
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M15 19l-7-7 7-7"/>
-                    </svg>
+                    <i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>
 
                     Retour aux tickets
                 </a>
@@ -55,12 +46,7 @@
                hover:bg-indigo-700 hover:shadow-md
                focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
                transition duration-200">
-             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
-             fill="none" viewBox="0 0 24 24" stroke="currentColor"
-              stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-              </svg>
+             <i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>
                  Modifier
                  </a>
                 @endcan
@@ -81,13 +67,7 @@
            focus:outline-none focus:ring-2 focus:ring-red-500
            transition duration-200">
 
-             <svg xmlns="http://www.w3.org/2000/svg"
-              class="h-4 w-4" fill="none"
-             viewBox="0 0 24 24" stroke="currentColor"
-               stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4h6v3m-10 0h14" />
-            </svg>
+             <i data-lucide="trash-2" class="h-4 w-4" aria-hidden="true"></i>
  
                 Supprimer
            </button>
@@ -103,16 +83,7 @@
         @if (session('success'))
             <div class="flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
 
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-5 w-5 shrink-0"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke="currentColor">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M5 13l4 4L19 7"/>
-                </svg>
+                <i data-lucide="circle-check" class="h-5 w-5 shrink-0" aria-hidden="true"></i>
 
                 {{ session('success') }}
 
@@ -124,8 +95,8 @@
 
             <div class="border-b border-slate-100 px-6 py-5">
 
-                <h2 class="text-lg font-semibold text-slate-900">
-                    Informations du ticket
+                <h2 class="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <i data-lucide="info" class="h-5 w-5 text-indigo-600" aria-hidden="true"></i>Informations du ticket
                 </h2>
 
                 <p class="mt-1 text-sm text-slate-500">
@@ -227,8 +198,8 @@
 
             <div class="border-b border-slate-100 px-6 py-5">
 
-                <h2 class="text-lg font-semibold text-slate-900">
-                    Description du problème
+                <h2 class="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <i data-lucide="align-left" class="h-5 w-5 text-indigo-600" aria-hidden="true"></i>Description du problème
                 </h2>
 
                 <p class="mt-1 text-sm text-slate-500">
@@ -250,8 +221,8 @@
         {{-- Pièces jointes --}}
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="border-b border-slate-100 px-6 py-5">
-                <h2 class="text-lg font-semibold text-slate-900">
-                    Pièces jointes
+                <h2 class="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <i data-lucide="paperclip" class="h-5 w-5 text-indigo-600" aria-hidden="true"></i>Pièces jointes
                     <span class="ml-2 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-600">
                         {{ $ticket->attachments->count() }}
                     </span>
@@ -274,7 +245,7 @@
                             <a href="{{ route('tickets.attachments.download', [$ticket, $attachment]) }}"
                                class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800">
                                 Télécharger
-                                <span aria-hidden="true">↓</span>
+                                <i data-lucide="download" class="size-4" aria-hidden="true"></i>
                             </a>
                         </li>
                     @endforeach
@@ -285,14 +256,14 @@
 
             <form method="POST" action="{{ route('tickets.attachments.store', $ticket) }}" enctype="multipart/form-data" class="border-t border-slate-100 bg-slate-50 p-6">
                 @csrf
-                <label for="attachments" class="block text-sm font-semibold text-slate-800">Ajouter des fichiers</label>
+                <label for="attachments" class="flex items-center gap-2 text-sm font-semibold text-slate-800"><i data-lucide="paperclip" class="h-4 w-4 text-indigo-600" aria-hidden="true"></i>Ajouter des fichiers</label>
                 <p class="mt-1 text-xs text-slate-500">Jusqu’à 5 fichiers de 10 Mo chacun : PDF, images, texte, Word ou Excel.</p>
                 <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <input id="attachments" name="attachments[]" type="file" multiple
                            accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.doc,.docx,.xls,.xlsx"
                            class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-white file:px-4 file:py-2 file:font-semibold file:text-indigo-700 file:ring-1 file:ring-slate-200">
-                    <button type="submit" class="shrink-0 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
-                        Envoyer les fichiers
+                    <button type="submit" class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+                        <i data-lucide="upload" class="h-4 w-4" aria-hidden="true"></i>Envoyer les fichiers
                     </button>
                 </div>
                 @error('attachments')
@@ -309,8 +280,8 @@
 
             <div class="border-b border-slate-100 px-6 py-5">
 
-                <h2 class="text-lg font-semibold text-slate-900">
-                    Commentaires
+                <h2 class="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <i data-lucide="messages-square" class="h-5 w-5 text-indigo-600" aria-hidden="true"></i>Commentaires
 
                     <span class="ml-2 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-600">
                         {{ $ticket->comments->count() }}
@@ -351,16 +322,7 @@
 
                     <div class="rounded-lg bg-slate-50 px-4 py-8 text-center">
 
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             class="mx-auto h-8 w-8 text-slate-400"
-                             fill="none"
-                             viewBox="0 0 24 24"
-                             stroke="currentColor">
-                            <path stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="1.5"
-                                  d="M8 10h8m-8 4h5m-9 5l1.5-4.5A8 8 0 1119 17H7z"/>
-                        </svg>
+                        <i data-lucide="message-square" class="mx-auto h-8 w-8 text-slate-400" aria-hidden="true"></i>
 
                         <p class="mt-3 text-sm font-medium text-slate-700">
                             Aucun commentaire pour le moment.
@@ -379,8 +341,8 @@
             {{-- Formulaire de commentaire --}}
             <div class="border-t border-slate-100 bg-white p-6">
 
-                <h3 class="mb-4 text-sm font-semibold text-slate-900">
-                    Ajouter un commentaire
+                <h3 class="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-900">
+                    <i data-lucide="message-square-plus" class="h-4 w-4 text-indigo-600" aria-hidden="true"></i>Ajouter un commentaire
                 </h3>
 
                 <form method="POST"
@@ -411,16 +373,7 @@
                         <button type="submit"
                                 class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
 
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 class="h-4 w-4"
-                                 fill="none"
-                                 viewBox="0 0 24 24"
-                                 stroke="currentColor">
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      stroke-width="2"
-                                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-                            </svg>
+                            <i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i>
 
                             Ajouter le commentaire
 
@@ -435,5 +388,10 @@
         </div>
 
     </div>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+    if (window.lucide) lucide.createIcons();
+</script>
 
 </x-layouts::app>

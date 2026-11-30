@@ -18,16 +18,7 @@
             <a href="{{ route('tickets.create') }}"
                class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
 
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-5 w-5"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke="currentColor"
-                     stroke-width="2">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M12 4v16m8-8H4"/>
-                </svg>
+                <i data-lucide="plus" class="h-5 w-5" aria-hidden="true"></i>
 
                 Nouveau ticket
             </a>
@@ -38,16 +29,7 @@
         @if (session('success'))
             <div class="mb-6 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
 
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-5 w-5 shrink-0"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke="currentColor">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M5 13l4 4L19 7"/>
-                </svg>
+                <i data-lucide="circle-check" class="h-5 w-5 shrink-0" aria-hidden="true"></i>
 
                 {{ session('success') }}
 
@@ -63,10 +45,7 @@
         {{-- En-tête --}}
         <div class="mb-5 flex items-center gap-3">
             <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M21 21l-4.35-4.35m2.1-5.4a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z"/>
-                </svg>
+                <i data-lucide="search" class="h-5 w-5" aria-hidden="true"></i>
             </div>
 
             <div>
@@ -84,23 +63,28 @@
 
             {{-- Recherche --}}
             <div class="lg:col-span-2">
-                <label for="search" class="mb-2 block text-sm font-medium text-slate-700">
+                <label for="search" class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <i data-lucide="search" class="h-4 w-4 text-indigo-500" aria-hidden="true"></i>
                     Rechercher un ticket
                 </label>
 
-                <input
+                <div class="relative">
+                    <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                    <input
                     type="text"
                     name="search"
                     id="search"
                     value="{{ request('search') }}"
                    placeholder="Rechercher par titre ou description..."
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-                >
+                    class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                    >
+                </div>
             </div>
 
             {{-- Statut --}}
             <div>
-                <label for="status" class="mb-2 block text-sm font-medium text-slate-700">
+                <label for="status" class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <i data-lucide="circle-dot" class="h-4 w-4 text-sky-500" aria-hidden="true"></i>
                     Statut
                 </label>
 
@@ -118,7 +102,8 @@
 
             {{-- Priorité --}}
             <div>
-                <label for="priority" class="mb-2 block text-sm font-medium text-slate-700">
+                <label for="priority" class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <i data-lucide="star" class="h-4 w-4 text-amber-500" aria-hidden="true"></i>
                     Priorité
                 </label>
 
@@ -136,7 +121,8 @@
 
             {{-- Catégorie --}}
             <div>
-                <label for="category_id" class="mb-2 block text-sm font-medium text-slate-700">
+                <label for="category_id" class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <i data-lucide="folder" class="h-4 w-4 text-indigo-500" aria-hidden="true"></i>
                     Catégorie
                 </label>
 
@@ -171,8 +157,9 @@
 
                 <a
                     href="{{ route('tickets.index') }}"
-                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                    class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                 >
+                    <i data-lucide="rotate-ccw" class="h-4 w-4" aria-hidden="true"></i>
                     Réinitialiser
                 </a>
 
@@ -180,6 +167,7 @@
                     type="submit"
                     class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                 >
+                    <i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i>
                     Rechercher
                 </button>
 
@@ -203,13 +191,13 @@
                     <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
 
                         <tr>
-                            <th class="px-5 py-4">#</th>
-                            <th class="px-5 py-4">Titre</th>
-                            <th class="px-5 py-4">Catégorie</th>
-                            <th class="px-5 py-4">Statut</th>
-                            <th class="px-5 py-4">Priorité</th>
-                            <th class="px-5 py-4">Auteur</th>
-                            <th class="px-5 py-4">Agent</th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="hash" class="size-4 text-slate-400" aria-hidden="true"></i>#</span></th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="size-4 text-indigo-500" aria-hidden="true"></i>Titre</span></th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="folder" class="size-4 text-indigo-500" aria-hidden="true"></i>Catégorie</span></th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="circle-dot" class="size-4 text-sky-500" aria-hidden="true"></i>Statut</span></th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="flag" class="size-4 text-amber-500" aria-hidden="true"></i>Priorité</span></th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="user-round" class="size-4 text-violet-500" aria-hidden="true"></i>Auteur</span></th>
+                            <th class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-2"><i data-lucide="headset" class="size-4 text-emerald-500" aria-hidden="true"></i>Agent</span></th>
                         </tr>
 
                     </thead>
@@ -242,7 +230,10 @@
 
         {{-- Catégorie --}}
         <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
-            {{ $ticket->category?->name ?? 'Sans catégorie' }}
+            <span class="inline-flex items-center gap-2">
+                <i data-lucide="folder" class="size-4 text-indigo-400" aria-hidden="true"></i>
+                {{ $ticket->category?->name ?? 'Sans catégorie' }}
+            </span>
         </td>
 
         {{-- Statut --}}
@@ -254,13 +245,15 @@
                 'bg-slate-100 text-slate-600 ring-1 ring-slate-200' => $status === 'resolved',
                 'bg-amber-50 text-amber-700 ring-1 ring-amber-200' => !in_array($status, ['open', 'in_progress', 'resolved']),
             ])>
-                <span @class([
-                    'h-1.5 w-1.5 rounded-full',
-                    'bg-green-500' => $status === 'open',
-                    'bg-blue-500' => $status === 'in_progress',
-                    'bg-slate-400' => $status === 'resolved',
-                    'bg-amber-500' => !in_array($status, ['open', 'in_progress', 'resolved']),
-                ])></span>
+                @if ($status === 'open')
+                    <i data-lucide="circle-dot" class="size-4" aria-hidden="true"></i>
+                @elseif ($status === 'in_progress')
+                    <i data-lucide="clock-3" class="size-4" aria-hidden="true"></i>
+                @elseif ($status === 'resolved')
+                    <i data-lucide="circle-check" class="size-4" aria-hidden="true"></i>
+                @else
+                    <i data-lucide="circle-alert" class="size-4" aria-hidden="true"></i>
+                @endif
 
                 {{ match($status) {
 
@@ -281,12 +274,16 @@
         {{-- Priorité --}}
         <td class="whitespace-nowrap px-5 py-4">
             <span @class([
-                'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold',
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold',
                 'bg-red-50 text-red-700 ring-1 ring-red-200' => $priority === 'high',
                 'bg-amber-50 text-amber-700 ring-1 ring-amber-200' => $priority === 'medium',
                 'bg-slate-100 text-slate-600 ring-1 ring-slate-200' => $priority === 'low',
                 'bg-gray-100 text-gray-700 ring-1 ring-gray-200' => !in_array($priority, ['high', 'medium', 'low']),
             ])>
+                <i @class([
+                    'size-3.5',
+                    'fill-current' => $priority === 'high',
+                ]) data-lucide="flag" aria-hidden="true"></i>
                 {{ match($priority) {
 
                'low' => 'Basse',
@@ -305,14 +302,16 @@
 
         {{-- Auteur --}}
         <td class="whitespace-nowrap px-5 py-4">
-            <span class="text-sm font-medium text-slate-700">
+            <span class="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+                <i data-lucide="user-round" class="size-4 text-slate-400" aria-hidden="true"></i>
                 {{ $ticket->user?->name ?? 'Inconnu' }}
             </span>
         </td>
 
         {{-- Agent --}}
         <td class="whitespace-nowrap px-5 py-4">
-            <span class="text-sm text-slate-600">
+            <span class="inline-flex items-center gap-2 text-sm text-slate-600">
+                <i data-lucide="headset" class="size-4 text-emerald-500" aria-hidden="true"></i>
                 {{ $ticket->agent?->name ?? 'Non assigné' }}
             </span>
         </td>
@@ -327,16 +326,7 @@
             <div class="flex flex-col items-center">
 
                 <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-500">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         class="h-7 w-7"
-                         fill="none"
-                         viewBox="0 0 24 24"
-                         stroke="currentColor">
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="1.5"
-                              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
+                    <i data-lucide="file-text" class="h-7 w-7" aria-hidden="true"></i>
                 </div>
 
                 <h3 class="text-sm font-semibold text-slate-900">
