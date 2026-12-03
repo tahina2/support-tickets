@@ -5,7 +5,8 @@
         {{-- En-tête --}}
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-bold text-gray-900">
+                <h1 class="flex items-center gap-2 text-2xl font-bold text-gray-900">
+                    <i data-lucide="pencil-line" class="h-6 w-6 text-indigo-600" aria-hidden="true"></i>
                     Modifier le ticket
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
@@ -15,7 +16,7 @@
 
             <a href="{{ route('tickets.show', $ticket) }}"
                class="text-sm text-gray-600 hover:text-gray-900">
-                ← Retour
+                <i data-lucide="arrow-left" class="mr-1 inline h-4 w-4" aria-hidden="true"></i>Retour
             </a>
         </div>
 
@@ -32,7 +33,7 @@
                 {{-- Titre --}}
                 <div>
                     <label for="title" class="block text-sm font-medium text-gray-700 mb-1">
-                        Titre du ticket
+                        <i data-lucide="heading" class="mr-1 inline h-4 w-4 text-slate-400" aria-hidden="true"></i>Titre du ticket
                     </label>
 
                     <input id="title"
@@ -51,7 +52,7 @@
 
                     <div>
                         <label for="category_id" class="block text-sm font-medium text-gray-700 mb-1">
-                            Catégorie
+                            <i data-lucide="folder" class="mr-1 inline h-4 w-4 text-slate-400" aria-hidden="true"></i>Catégorie
                         </label>
 
                         <select id="category_id"
@@ -73,7 +74,7 @@
 
                     <div>
                         <label for="priority" class="block text-sm font-medium text-gray-700 mb-1">
-                            Priorité
+                            <i data-lucide="flag" class="mr-1 inline h-4 w-4 text-slate-400" aria-hidden="true"></i>Priorité
                         </label>
 
                         <select id="priority"
@@ -101,7 +102,7 @@
 
                     <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 mb-1">
-                            Statut
+                            <i data-lucide="activity" class="mr-1 inline h-4 w-4 text-slate-400" aria-hidden="true"></i>Statut
                         </label>
 
                         <select id="status"
@@ -123,7 +124,7 @@
 
                     <div>
                         <label for="assigned_to" class="block text-sm font-medium text-gray-700 mb-1">
-                            Agent assigné
+                            <i data-lucide="user-round" class="mr-1 inline h-4 w-4 text-slate-400" aria-hidden="true"></i>Agent assigné
                         </label>
 
                         <select id="assigned_to"
@@ -151,7 +152,7 @@
                 {{-- Description --}}
                 <div>
                     <label for="description" class="block text-sm font-medium text-gray-700 mb-1">
-                        Description
+                        <i data-lucide="align-left" class="mr-1 inline h-4 w-4 text-slate-400" aria-hidden="true"></i>Description
                     </label>
 
                     <textarea id="description"
@@ -169,12 +170,12 @@
 
                     <a href="{{ route('tickets.show', $ticket) }}"
                        class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
-                        Annuler
+                        <i data-lucide="x" class="mr-1 inline h-4 w-4" aria-hidden="true"></i>Annuler
                     </a>
 
                     <button type="submit"
                             class="px-5 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition">
-                        Enregistrer les modifications
+                        <i data-lucide="save" class="mr-1 inline h-4 w-4" aria-hidden="true"></i>Enregistrer les modifications
                     </button>
 
                 </div>
@@ -182,4 +183,8 @@
             </form>
         </div>
     </div>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+    if (window.lucide) lucide.createIcons();
+</script>
 </x-layouts::app>

@@ -14,13 +14,13 @@
             : $user->google_avatar;
     @endphp
 
-    <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <body class="min-h-screen bg-[#f6f7fb] text-slate-900 antialiased">
 
         {{-- SIDEBAR --}}
         <flux:sidebar
             sticky
             collapsible="mobile"
-            class="border-e border-slate-200 bg-white"
+            class="border-e border-slate-200 bg-white shadow-[2px_0_16px_rgba(15,23,42,0.025)]"
         >
             <flux:sidebar.header>
                 <x-app-logo
@@ -74,34 +74,58 @@
 
             <flux:spacer />
 
-            {{-- RESSOURCES --}}
+            {{-- MON COMPTE --}}
             <flux:sidebar.nav>
-                <flux:sidebar.group heading="RESSOURCES">
-
+                <flux:sidebar.group heading="MON COMPTE">
                     <flux:sidebar.item
-                        icon="folder-git-2"
-                        href="https://github.com/tahina2/support-tickets"
-                        target="_blank"
+                        icon="user"
+                        :href="route('profile.edit')"
+                        :current="request()->routeIs('profile.edit')"
+                        wire:navigate
                     >
-                        Repository
+                        Profil
                     </flux:sidebar.item>
 
                     <flux:sidebar.item
-                        icon="book-open-text"
-                        href="https://laravel.com/docs"
-                        target="_blank"
+                        icon="cog"
+                        :href="route('appearance.edit')"
+                        :current="request()->routeIs('appearance.edit')"
+                        wire:navigate
                     >
-                        Documentation
+                        Paramètres
                     </flux:sidebar.item>
 
+                    <form method="POST" action="{{ route('logout') }}" class="w-full">
+                        @csrf
+                        <flux:sidebar.item
+                            as="button"
+                            type="submit"
+                            icon="arrow-right-start-on-rectangle"
+                            class="w-full cursor-pointer text-rose-600 hover:text-rose-700"
+                        >
+                            Déconnexion
+                        </flux:sidebar.item>
+                    </form>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
+
+            <div class="mx-3 mb-3 mt-auto rounded-2xl border border-indigo-100 bg-indigo-50/80 p-3">
+                <div class="flex items-center gap-2 text-indigo-700">
+                    <span class="flex size-9 items-center justify-center rounded-xl bg-white shadow-sm">
+                        <flux:icon name="chat-bubble-left-right" class="size-5" />
+                    </span>
+                    <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold">Support Tickets</p>
+                        <p class="text-xs text-indigo-600/80">Toujours à votre écoute</p>
+                    </div>
+                </div>
+            </div>
 
         </flux:sidebar>
 
 
         {{-- HEADER DESKTOP --}}
-        <flux:header class="hidden items-center justify-end gap-4 border-b border-slate-200 bg-white px-6 lg:flex">
+        <flux:header class="hidden h-[72px] items-center justify-end gap-4 border-b border-slate-200/80 bg-white/95 px-6 shadow-sm lg:flex">
 
             {{-- Notifications --}}
             <x-notification-dropdown />
@@ -168,7 +192,7 @@
                     </flux:menu.item>
 
                     <flux:menu.item
-                        :href="route('profile.edit')"
+                        :href="route('appearance.edit')"
                         icon="cog"
                         wire:navigate
                     >

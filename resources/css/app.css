@@ -77,3 +77,22 @@ textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-indigo-500 ring-offset-2 ring-offset-white;
 }
+
+
+/* Finition visuelle de l'interface Support Tickets */
+@layer base {
+    body { background-color: #f6f7fb; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+    [data-flux-sidebar] { background: #fff; }
+    [data-flux-sidebar] [data-flux-sidebar-item][data-current] {
+        background: #eef2ff;
+        color: #4338ca;
+        border-radius: .75rem;
+        font-weight: 600;
+    }
+    [data-flux-sidebar] [data-flux-sidebar-item] { border-radius: .75rem; }
+    [data-flux-header] { backdrop-filter: blur(12px); }
+}

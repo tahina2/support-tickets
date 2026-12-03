@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f4f4f5;
+    --color-zinc-200: #e4e4e7;
+    --color-zinc-300: #d4d4d8;
+    --color-zinc-400: #a1a1aa;
+    --color-zinc-500: #71717a;
+    --color-zinc-600: #52525b;
+    --color-zinc-700: #3f3f46;
+    --color-zinc-800: #27272a;
+    --color-zinc-900: #18181b;
+    --color-zinc-950: #09090b;
+
+    /* Couleur principale : Indigo */
+    --color-accent: #4f46e5;
+    --color-accent-content: #4338ca;
+    --color-accent-foreground: #ffffff;
+}
+
+/* Compatibilité du thème sombre */
+@layer theme {
+    .dark {
+        --color-accent: #ffffff;
+        --color-accent-content: #ffffff;
+        --color-accent-foreground: #27272a;
+    }
+}
+
+/* Styles globaux */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-slate-200, currentColor);
+    }
+
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: var(--font-sans);
+    }
+}
+
+/* Champs Flux UI */
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+/* Focus des champs */
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-indigo-500 ring-offset-2 ring-offset-white;
+}
+
+
+/* Finition visuelle de l'interface Support Tickets */
+@layer base {
+    body { background-color: #f6f7fb; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+    [data-flux-sidebar] { background: #fff; }
+    [data-flux-sidebar] [data-flux-sidebar-item][data-current] {
+        background: #eef2ff;
+        color: #4338ca;
+        border-radius: .75rem;
+        font-weight: 600;
+    }
+    [data-flux-sidebar] [data-flux-sidebar-item] { border-radius: .75rem; }
+    [data-flux-header] { backdrop-filter: blur(12px); }
+}

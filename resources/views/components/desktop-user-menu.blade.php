@@ -62,7 +62,7 @@
 
         <flux:menu.item
 
-       :href="route('profile.edit')"
+       :href="route('appearance.edit')"
 
         icon="cog"
 
