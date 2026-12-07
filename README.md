@@ -4,6 +4,18 @@ Application web de gestion des demandes de support développée avec Laravel. Le
 
 ## 📸 Captures d’écran
 
+### Page d’accueil
+
+La page publique présente le service et permet aux visiteurs de découvrir ses fonctionnalités avant de créer un compte ou de se connecter.
+
+![Page d’accueil de Support Tickets Tahina](docs/images/accueil-public.png)
+
+### Connexion
+
+L’écran de connexion permet d’accéder à son espace avec son adresse e-mail et son mot de passe, ou de continuer avec Google.
+
+![Écran de connexion](docs/images/connexion.png)
+
 ### Tableau de bord
 
 Le tableau de bord présente une vue d’ensemble du support : nombre total de tickets, tickets ouverts, en cours de traitement et résolus.
